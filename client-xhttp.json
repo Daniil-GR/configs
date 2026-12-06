@@ -101,7 +101,7 @@
             },
             "protocol": "vless",
             "settings": {
-                "address": "vilnius.example.com",
+                "address": "www.example.com",
                 "encryption": "none",
                 "id": "<UUID>",
                 "level": 8,
