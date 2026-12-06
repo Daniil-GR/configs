@@ -1,0 +1,17 @@
+{
+  "xPaddingKey": "_dc",
+  "seqPlacement": "path",
+  "uplinkDataKey": "X-Data",
+  "sessionIDTable": "Base62",
+  "xPaddingHeader": "X-Cache",
+  "xPaddingMethod": "tokenish",
+  "sessionIDLength": "16-32",
+  "uplinkChunkSize": 8192,
+  "uplinkHTTPMethod": "GET",
+  "xPaddingObfsMode": true,
+  "xPaddingPlacement": "queryInHeader",
+  "scMaxEachPostBytes": 65536,
+  "sessionIDPlacement": "path",
+  "uplinkDataPlacement": "header",
+  "scMinPostsIntervalMs": 5
+}
