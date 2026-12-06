@@ -1,0 +1,428 @@
+{
+    "dns": {
+        "hosts": {
+            "77.88.8.8": "77.88.8.8",
+            "8.8.8.8": "8.8.8.8",
+            "lkfl2.nalog.ru": "213.24.64.175",
+            "lknpd.nalog.ru": "213.24.64.181"
+        },
+        "queryStrategy": "UseIPv4",
+        "servers": [
+            "https://8.8.8.8/dns-query",
+            {
+                "address": "https://8.8.8.8/dns-query",
+                "domains": [
+                    "geosite:google-play",
+                    "geosite:github",
+                    "geosite:twitch-ads",
+                    "geosite:youtube",
+                    "geosite:telegram"
+                ]
+            },
+            {
+                "address": "https://77.88.8.8/dns-query",
+                "domains": [
+                    "geosite:private",
+                    "geosite:category-ru",
+                    "geosite:whitelist",
+                    "geosite:microsoft",
+                    "geosite:apple",
+                    "geosite:epicgames",
+                    "geosite:riot",
+                    "geosite:escapefromtarkov",
+                    "geosite:steam",
+                    "geosite:twitch",
+                    "geosite:pinterest",
+                    "geosite:faceit"
+                ]
+            }
+        ]
+    },
+    "inbounds": [
+        {
+            "listen": "127.0.0.1",
+            "port": 10808,
+            "protocol": "socks",
+            "settings": {
+                "auth": "noauth",
+                "udp": true,
+                "userLevel": 8
+            },
+            "sniffing": {
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ],
+                "enabled": true
+            },
+            "tag": "socks"
+        },
+        {
+            "listen": "127.0.0.1",
+            "port": 10809,
+            "protocol": "http",
+            "settings": {
+                "userLevel": 8
+            },
+            "sniffing": {
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ],
+                "enabled": true
+            },
+            "tag": "http"
+        },
+        {
+            "listen": "127.0.0.1",
+            "port": 11111,
+            "protocol": "dokodemo-door",
+            "settings": {
+                "address": "127.0.0.1"
+            },
+            "tag": "metrics_in"
+        }
+    ],
+    "log": {
+        "loglevel": "warning"
+    },
+    "metrics": {
+        "tag": "metrics_out"
+    },
+    "outbounds": [
+        {
+            "mux": {
+                "concurrency": -1,
+                "enabled": false,
+                "xudpConcurrency": 8,
+                "xudpProxyUDP443": ""
+            },
+            "protocol": "vless",
+            "settings": {
+                "address": "de.example.com",
+                "encryption": "none",
+                "id": "<UUID>",
+                "level": 8,
+                "port": 443
+            },
+            "streamSettings": {
+                "network": "xhttp",
+                "realitySettings": {
+                    "fingerprint": "firefox",
+                    "publicKey": "<PUBLIC_KEY>",
+                    "serverName": "de.example.com",
+                    "shortId": "",
+                    "show": false,
+                    "spiderX": ""
+                },
+                "security": "reality",
+                "xhttpSettings": {
+                    "host": "de.example.com",
+                    "mode": "auto",
+                    "path": "/api/v2/content/session",
+                    "scMaxConcurrentPosts": 10,
+                    "scMaxEachPostBytes": 1000000,
+                    "scMinPostsIntervalMs": 30
+                }
+            },
+            "tag": "main-de"
+        },
+        {
+            "mux": {
+                "concurrency": -1,
+                "enabled": false,
+                "xudpConcurrency": 8,
+                "xudpProxyUDP443": ""
+            },
+            "protocol": "vless",
+            "settings": {
+                "address": "nl.example.com",
+                "encryption": "none",
+                "id": "<UUID>",
+                "level": 8,
+                "port": 443
+            },
+            "streamSettings": {
+                "network": "xhttp",
+                "realitySettings": {
+                    "fingerprint": "firefox",
+                    "publicKey": "<PUBLIC_KEY>",
+                    "serverName": "nl.example.com",
+                    "shortId": "",
+                    "show": false,
+                    "spiderX": ""
+                },
+                "security": "reality",
+                "xhttpSettings": {
+                    "host": "nl.example.com",
+                    "mode": "auto",
+                    "path": "/api/v2/content/session",
+                    "scMaxConcurrentPosts": 10,
+                    "scMaxEachPostBytes": 1000000,
+                    "scMinPostsIntervalMs": 30
+                }
+            },
+            "tag": "main-nl"
+        },
+        {
+            "tag": "bridge-cdn",
+            "protocol": "vless",
+            "settings": {
+                "address": "cdn.example.com",
+                "port": 443,
+                "id": "<UUID>",
+                "encryption": "<VLESS_ENCRYPTION>",
+                "level": 8
+            },
+            "streamSettings": {
+                "network": "xhttp",
+                "security": "tls",
+                "tlsSettings": {
+                    "serverName": "cdn.example.com",
+                    "fingerprint": "firefox",
+                    "alpn": [
+                        "h2",
+                        "http/1.1"
+                    ]
+                },
+                "xhttpSettings": {
+                    "host": "cdn.example.com",
+                    "mode": "packet-up",
+                    "path": "/api/edge/connect/v1/",
+                    "extra": {
+                        "xPaddingKey": "_dc",
+                        "seqPlacement": "path",
+                        "uplinkDataKey": "X-Data",
+                        "sessionIDTable": "Base62",
+                        "xPaddingHeader": "X-Cache",
+                        "xPaddingMethod": "tokenish",
+                        "sessionIDLength": "16-32",
+                        "uplinkChunkSize": 8192,
+                        "uplinkHTTPMethod": "GET",
+                        "xPaddingObfsMode": true,
+                        "xPaddingPlacement": "queryInHeader",
+                        "scMaxEachPostBytes": 65536,
+                        "sessionIDPlacement": "path",
+                        "uplinkDataPlacement": "header",
+                        "scMinPostsIntervalMs": 5
+                    }
+                }
+            }
+        },
+        {
+            "mux": {
+                "concurrency": -1,
+                "enabled": false,
+                "xudpConcurrency": 8,
+                "xudpProxyUDP443": ""
+            },
+            "protocol": "vless",
+            "settings": {
+                "address": "lt.example.com",
+                "encryption": "none",
+                "id": "<UUID>",
+                "level": 8,
+                "port": 443
+            },
+            "streamSettings": {
+                "network": "xhttp",
+                "realitySettings": {
+                    "fingerprint": "firefox",
+                    "publicKey": "<PUBLIC_KEY>",
+                    "serverName": "lt.example.com",
+                    "shortId": "",
+                    "show": false,
+                    "spiderX": ""
+                },
+                "security": "reality",
+                "xhttpSettings": {
+                    "host": "lt.example.com",
+                    "mode": "auto",
+                    "path": "/api/v2/content/session",
+                    "scMaxConcurrentPosts": 10,
+                    "scMaxEachPostBytes": 1000000,
+                    "scMinPostsIntervalMs": 30
+                }
+            },
+            "tag": "backup-lt"
+        },
+        {
+            "protocol": "freedom",
+            "settings": {
+                "domainStrategy": "UseIP"
+            },
+            "tag": "direct"
+        },
+        {
+            "protocol": "blackhole",
+            "settings": {
+                "response": {
+                    "type": "http"
+                }
+            },
+            "tag": "block"
+        }
+    ],
+    "policy": {
+        "levels": {
+            "0": {
+                "statsUserDownlink": true,
+                "statsUserUplink": true
+            },
+            "8": {
+                "connIdle": 300,
+                "downlinkOnly": 1,
+                "handshake": 4,
+                "uplinkOnly": 1
+            }
+        },
+        "system": {
+            "statsInboundDownlink": true,
+            "statsInboundUplink": true,
+            "statsOutboundDownlink": true,
+            "statsOutboundUplink": true
+        }
+    },
+    "remarks": "Priority Auto",
+    "routing": {
+        "domainStrategy": "IPIfNonMatch",
+        "rules": [
+            {
+                "type": "field",
+                "ip": [
+                    "8.8.8.8"
+                ],
+                "port": 443,
+                "balancerTag": "COUNTRY_AUTO"
+            },
+            {
+                "type": "field",
+                "ip": [
+                    "77.88.8.8"
+                ],
+                "outboundTag": "direct",
+                "port": 443
+            },
+            {
+                "type": "field",
+                "inboundTag": [
+                    "metrics_in"
+                ],
+                "outboundTag": "metrics_out"
+            },
+            {
+                "type": "field",
+                "domain": [
+                    "geosite:win-spy",
+                    "geosite:torrent",
+                    "geosite:category-ads"
+                ],
+                "outboundTag": "block"
+            },
+            {
+                "type": "field",
+                "domain": [
+                    "geosite:google-play",
+                    "geosite:github",
+                    "geosite:twitch-ads",
+                    "geosite:youtube",
+                    "geosite:telegram"
+                ],
+                "balancerTag": "COUNTRY_AUTO"
+            },
+            {
+                "type": "field",
+                "domain": [
+                    "geosite:private",
+                    "geosite:category-ru",
+                    "geosite:whitelist",
+                    "geosite:microsoft",
+                    "geosite:apple",
+                    "geosite:epicgames",
+                    "geosite:riot",
+                    "geosite:escapefromtarkov",
+                    "geosite:steam",
+                    "geosite:twitch",
+                    "geosite:pinterest",
+                    "geosite:faceit"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "type": "field",
+                "ip": [
+                    "geoip:private",
+                    "geoip:direct"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "type": "field",
+                "network": "tcp,udp",
+                "balancerTag": "COUNTRY_AUTO"
+            }
+        ],
+        "balancers": [
+            {
+                "tag": "COUNTRY_AUTO",
+                "selector": [
+                    "main-de",
+                    "main-nl",
+                    "bridge-cdn",
+                    "backup-lt"
+                ],
+                "fallbackTag": "block",
+                "strategy": {
+                    "type": "leastLoad",
+                    "settings": {
+                        "expected": 1,
+                        "maxRTT": "1s",
+                        "baselines": [
+                            "1s"
+                        ],
+                        "tolerance": 0.1,
+                        "costs": [
+                            {
+                                "regexp": false,
+                                "match": "main-de",
+                                "value": 1
+                            },
+                            {
+                                "regexp": false,
+                                "match": "main-nl",
+                                "value": 1
+                            },
+                            {
+                                "regexp": false,
+                                "match": "bridge-cdn",
+                                "value": 1000
+                            },
+                            {
+                                "regexp": false,
+                                "match": "backup-lt",
+                                "value": 10000
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "stats": {},
+    "burstObservatory": {
+        "subjectSelector": [
+            "main-de",
+            "main-nl",
+            "bridge-cdn",
+            "backup-lt"
+        ],
+        "pingConfig": {
+            "destination": "https://www.gstatic.com/generate_204",
+            "interval": "30s",
+            "sampling": 5,
+            "timeout": "5s"
+        }
+    }
+}
